@@ -18,14 +18,14 @@ export type NavItem = {
   icon: LucideIcon;
 };
 
-export type NavEntry =
-  | ({ kind: "item" } & NavItem)
-  | {
-      kind: "section";
-      label: string;
-      icon: LucideIcon;
-      children: NavItem[];
-    };
+export type NavSection = {
+  kind: "section";
+  label: string;
+  icon: LucideIcon;
+  children: NavItem[];
+};
+
+export type NavEntry = ({ kind: "item" } & NavItem) | NavSection;
 
 export const NAVIGATION: NavEntry[] = [
   {
@@ -39,8 +39,8 @@ export const NAVIGATION: NavEntry[] = [
     label: "Infrastructure",
     icon: Server,
     children: [
-      { label: "Plants", href: "/plants", icon: Factory },
-      { label: "Products", href: "/products", icon: Projector },
+      { label: "Plants", href: "/infrastructure/plants", icon: Factory },
+      { label: "Products", href: "/infrastructure/products", icon: Projector },
     ],
   },
   {
